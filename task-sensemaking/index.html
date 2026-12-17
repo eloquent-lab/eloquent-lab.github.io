@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensemaking at CLEF 2027: Automatic Evaluation of Answers to Open Questions and Question Generation</title>
+<meta name="description" content="Sensemaking 2027 (tentative), a shared task at CLEF/ELOQUENT: generating open questions with rubrics and scoring answers, with and without a rubric, in many languages.">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<div class="ruler"><div class="wrap"><b>Sensemaking</b> <span class="rsub">shared task series:</span><a href="https://ufal.github.io/sensemaking-2025">2025</a><a href="https://ufal.github.io/sensemaking-2026">2026</a><span class="cur">2027</span></div></div>
+<header class="hero"><div class="wrap">
+  <h1>Sensemaking at CLEF 2027</h1>
+  <p class="sub">Automatic Evaluation of Answers to Open Questions and Question Generation</p>
+  <div class="meta">Third edition &nbsp;·&nbsp; ELOQUENT lab @ CLEF 2027 &nbsp;·&nbsp; <b>tentative task description</b></div>
+  <div class="buttons">
+    <a class="btn" href="#task">The task</a>
+    <a class="btn" href="#timeline">Timeline</a>
+    <a class="btn" href="https://ufal.github.io/sensemaking-2026">Sensemaking 2026</a>
+    <a class="btn" href="https://ufal.github.io/sensemaking-2025">Sensemaking 2025</a>
+  </div>
+</div></header>
+<nav><div class="wrap"><a href="#about">About</a><a href="#task">The Task</a><a href="#examples">Sample items</a><a href="#languages">Languages</a><a href="#procedure">Procedure</a><a href="#timeline">Timeline</a><a href="#previous">Previous editions</a><a href="#organizers">Organizers</a></div></nav>
+
+<main class="wrap">
+
+<div class="notice"><b>Tentative.</b> This is a preliminary description of the third edition of the task. Details, in particular the evaluation of the Question Generation track, are still to be specified and the dates may change.</div>
+
+<section id="about">
+<h2>About</h2>
+<p>We invite you to take part in the third edition of the <a href="https://ceur-ws.org/Vol-4038/paper_106.pdf">Sensemaking Task</a>, held at the Conference and Labs of the Evaluation Forum (CLEF) 2027 as a subtask of the Topical PISA Quiz Task. This year, we focus on the <b>“Evaluator”</b> step, i.e., <b>scoring student responses</b> or, in general, evaluating the quality of answers to open questions based on some input materials.</p>
+<p>Despite the impressive fluency and usefulness of modern LLMs, they are easily fooled and can deliver very unreliable evaluations.</p>
+<p>We thus seek empirical answers to questions like: Are LLMs indeed capable of making sense of texts? Can LLMs be used to reliably judge answers to questions, grounded in a specific context? And if this holds for the big publicly accessible models, are some of the smaller models comparably capable? Can encoder-only models be equally capable for complex text understanding under our task’s conditions?</p>
+</section>
+
+<section id="task">
+<h2>The Task <small>(tentative)</small></h2>
+<p>The task runs in three subtracks: <b>Question Generation</b>, <b>Simple Rating</b> and <b>Rubric-Based Rating</b>. Feel free to take part in either or both of them.</p>
+<div class="cards">
+ <div class="card">
+  <h3>Question Generation</h3>
+  <p>Can your system ask a good question? In the Question Generation track, the system is given a context and asked to write an open question about it, as well as a rubric describing when an answer receives No Credit (NC), Partial Credit (PC), or Full Credit (FC). The generated questions and rubrics can also be used as input for the rating tracks.</p>
+  <div class="scheme">
+   <div class="box ctx"><b>Context</b></div><div class="arrow">→</div><div class="box q"><b>Question</b></div><div class="box r"><b>Rubric</b>NC / PC / FC</div><div class="box a"><b>Answers</b>labelled 0–2</div>
+  </div>
+ </div>
+ <div class="card">
+  <h3>Simple Rating</h3>
+  <p>Given a triple of texts (context, question, answer), <b>score the answer with the appropriate rating label of 0–4</b>. The label 4 should be given to all answers which fulfill the goals which can reasonably be inferred from the question without excessive ambiguity. With the lower grades you are trying to match the slightly subjective rating of the reference annotator.</p>
+  <div class="scheme">
+   <div class="box ctx"><b>Context</b>material</div><div class="box q"><b>Question</b></div><div class="box a"><b>Answer</b>to be rated</div>
+   <div class="arrow">→</div><div class="box s"><b>Rating</b>0 – 4</div>
+  </div>
+  <div class="labels"><span class="pill">0</span><span class="pill">1</span><span class="pill">2</span><span class="pill">3</span><span class="pill">4</span></div>
+ </div>
+ <div class="card">
+  <h3>Rubric-Based Rating</h3>
+  <p>Given a quadruple of texts (context, question, rating rubric, answer), <b>label the answer with either No Credit (NC, label 0), Partial Credit (PC, label 1), or Full Credit (FC, label 2), according to the rubric</b>. The rating rubric (three plain textual descriptions) consists of three parts, describing when each of the possible labels should be applied.</p>
+  <div class="scheme">
+   <div class="box ctx"><b>Context</b></div><div class="box q"><b>Question</b></div><div class="box r"><b>Rubric</b>NC / PC / FC</div><div class="box a"><b>Answer</b></div>
+   <div class="arrow">→</div><div class="box s"><b>Label</b>0 – 2</div>
+  </div>
+  <div class="labels"><span class="pill nc">NC · 0</span><span class="pill pc">PC · 1</span><span class="pill fc">FC · 2</span></div>
+ </div>
+</div>
+
+<h3>Data format and submissions</h3>
+<p>In addition, the data point will have a language tag to enable using different models for different languages or language groups, and a unique id to make submitting your results as simple as giving JSON a list of <code>{"id": str, "label": int, "misc": Any}</code>. <code>misc</code> here refers to any miscellaneous intermediary results you have obtained. If there are any such results, it is mandatory to provide them (i.e., if you are using an LLM with reasoning or chain-of-thought prompting, we will consider your submission incomplete if it does not give the <code>misc</code> value for each item, even though we understand it might sometimes be empty or nonsensical). For example, the thinking of an LLM, the name of the model used for this specific example or the embedding vector used for similarity.</p>
+<p>For Question Generation, the submission follows the same format as the other two subtasks, namely a JSON list of <code>{"id": str, "question": str, "rubrics": {"NC": str, "PC": str, "FC": str}, "answers": [{"answer": str, "label": int}], "misc": Any}</code>, where <code>label</code> is 0, 1 or 2 as in the Rubric-Based Rating track.</p>
+<p>You will be provided a small development set to check or tune your models, which will later be evaluated on a test set.</p>
+<p>Some of the items will be fully created by humans, some items will be machine-generated and modified after human verification, and some will be created fully by machine. This will be clearly indicated for each domain using the keys <i>context_origin</i>, <i>question_origin</i>, <i>rubric_origin</i>, and <i>answer_origin</i>. A prominent part in the human-created test set will be real student <b>answers given by 15-year-olds in the world-renowned OECD PISA test</b>.</p>
+<p>In each track, the metric used to compare models will be the quadratic weighted kappa, computed separately for each domain and averaged over domains.</p>
+<p>Unless your model is fully deterministic (e.g. a rule based model using surface features, not a generative LLM, which is a stochastic model and you are not allowed to treat it as deterministic), you will be asked to give five runs to test robustness and combat noise.</p>
+<p>For Question Generation, participants may explore approaches such as:</p>
+<ul>
+ <li>prompt engineering;</li>
+ <li>open-weight or proprietary models;</li>
+ <li>fine-tuning;</li>
+ <li>decoding and sampling strategies;</li>
+ <li>retrieval-augmented generation;</li>
+ <li>or any other approach to test item generation.</li>
+</ul>
+<p><b>Evaluation of Question Generation:</b></p>
+<p>The evaluation will address two complementary aspects: the quality of the generated questions and the quality of their associated scoring rubrics. Question quality will be assessed in terms of Grounding, which quantifies the extent to which the full-credit answer is supported by the source context through a faithfulness metric, and Diversity, which captures semantic variation across questions generated from the same context through pairwise cosine distance. Rubric quality will be assessed in terms of Question and Source Alignment, which evaluates the relevance of the scoring criteria to the question and their consistency with the source context through LLM-based assessment, and Discrimination, which measures the effectiveness of the rubric in differentiating between credit levels using quadratic weighted kappa to quantify agreement between rubric-based ratings and reference labels. The automatic evaluation will be complemented by human assessment. Scores will be computed separately for each domain and averaged across domains.</p>
+</section>
+
+<section id="examples">
+<h2>Sample items from English data</h2>
+<ul>
+ <li><a href="https://github.com/eloquent-lab/eloquent-lab.github.io/blob/main/task-sensemaking/data/examples/sensemaking_examples_Question_Generation.json">Examples for the Question Generation track</a></li>
+ <li><a href="https://github.com/eloquent-lab/eloquent-lab.github.io/blob/main/task-sensemaking/data/examples/sensemaking_examples_Simple_Rating.json">Examples for the Simple Rating track</a></li>
+ <li><a href="https://github.com/eloquent-lab/eloquent-lab.github.io/blob/main/task-sensemaking/data/examples/sensemaking_examples_Rubric-Based.json">Examples for the Rubric-Based Rating track</a></li>
+</ul>
+</section>
+
+<section id="languages">
+<h2>Multilinguality</h2>
+<p>The scoring rubric in the Rubric-Based Rating track will always be in English (this decision might change if there is interest).</p>
+<p>The contexts, questions, and answers will be in the following languages:</p>
+<div class="chips">
+<span class="chip">English</span><span class="chip">Czech</span><span class="chip">Portuguese</span><span class="chip">German</span><span class="chip">Hungarian</span><span class="chip">Finnish</span><span class="chip">Danish</span><span class="chip">Swedish</span><span class="chip">Serbian</span><span class="chip">Greek</span><span class="chip">Irish</span><span class="chip">Romanian</span><span class="chip">Ukrainian</span><span class="chip">French</span>
+</div>
+<p>Depending on the domain, the texts may be originals in the given language, or they may be automatically translated versions. We include only languages for which we have at least one domain with original text.</p>
+</section>
+
+<section id="procedure">
+<h2>The Procedure</h2>
+<h3>Sign-up</h3>
+<p>The sign-up consists of several steps, some of which will still be refined:</p>
+<ol>
+ <li>Register for the task at the <a href="https://clef2027.clef-initiative.eu/">CLEF registration</a>.</li>
+ <li>Register your team using our <a href="https://docs.google.com/forms/d/e/1FAIpQLSeblWNp86y8uRjmO8enCdlhYRnTRYWKpdirceuNKlhDs6GCRQ/viewform?usp=publish-editor">Google form</a>, which asks for email addresses <b>and GitHub usernames</b>. Even individual submissions are welcome. After signing up, we will give you access to the devset as soon as possible.</li>
+ <li>Sign a <b>non-disclosure agreement</b> (NDA) which will be sent to you by the OECD via email. In the NDA you will agree <b>not to distribute the test data to anyone else</b>.
+  <ul>
+   <li>This forbids storing the test data anywhere where anyone unauthorized could access it. Note in particular that you <b>must not</b> put the test data in any storage where the storage company is allowed to access or use it in any way.</li>
+   <li>For example, <b>almost all cloud storage services</b> reserve the right to use the data of free version accounts, or reserve the right to change how they use it at any time.</li>
+   <li>Only use your <b>institution's servers</b> or enterprise versions of <b>services that have some sort of DPA</b> (data protection agreement) with your institution.</li>
+   <li><b>If you do not</b> have the capacity to store the data in a fully confidential environment, or you do not have the capacity to process the data using local models or models from providers that, in your specific case, guarantee not to keep hold of the data, <b>please refrain from signing up</b>.</li>
+   <li>By <b>distributing the data or allowing the data to leak</b> to an unauthorized third party in any way, you open yourself to <b>litigation</b>.</li>
+  </ul></li>
+</ol>
+
+<h3 id="devset">Preparing your systems on the development set</h3>
+<p>The development sets will be made available as JSON files via a GitHub repository. Detailed information will be provided in the GitHub repository.</p>
+
+<h3 id="submit">Submitting your results</h3>
+<p>The test sets will be made available through a secure download link, and the anonymized results will be submitted through GitHub. Additional results will be submitted through an upload link. Detailed information will be provided in the GitHub repository.</p>
+<p>Please message sindelar(at)ufal.mff.cuni.cz if you have any issues with the submission of your results.</p>
+
+<h3 id="paper">Publishing your paper for the CLEF labs</h3>
+<p>Participants in the shared task are expected and invited to publish a paper describing their submission as part of the CLEF lab as per <a href="https://easychair.org/conferences/?conf=clef2027">Easychair</a>.</p>
+<p>Please message sindelar(at)ufal.mff.cuni.cz for help with your CLEF publication.</p>
+</section>
+
+<section id="timeline">
+<h2>Timeline <small>(tentative, all deadlines AOE)</small></h2>
+<table>
+<tr><td class="date">17.12.2027</td><td><a href="#procedure">Sign-up</a> starts; it is important to clear the NDA for the datasets.</td></tr>
+<tr><td class="date">1.2.2027</td><td><a href="#devset">Development set</a> made available to registered participants</td></tr>
+<tr><td class="date">14.3.2027</td><td>Test data release for the Question Generation Track</td></tr>
+<tr><td class="date">14.3.2027</td><td>(soft deadline but later signups are risky) <a href="#procedure">Sign-up</a> deadline (the NDA can take a long time, so we recommend signing up as soon as possible)</td></tr>
+<tr><td class="date">14.4.2027</td><td>Test data release for Simple Rating Track</td></tr>
+<tr><td class="date">14.4.2027</td><td>Test data release for Rubric-Based Rating Track</td></tr>
+<tr><td class="date">7.5.2027 </td><td><a href="#submit">Outputs submission deadline</a></td></tr>
+<tr><td class="date">21.5.2027 </td><td><a href="#paper">Paper</a> submission deadline; we will offer feedback</td></tr>
+<tr><td class="date">28.5.2027</td><td>Deadline to put the <a href="#paper">paper</a> into <a href="https://easychair.org/conferences/?conf=clef2027">Easychair</a></td></tr>
+<tr><td class="date">15.6.2027 </td><td>Camera-ready version of <a href="#paper">papers</a> deadline</td></tr>
+<tr><td class="date">September 2027</td><td>CLEF Conference; likely poster presentations</td></tr>
+</table>
+</section>
+
+<section id="previous">
+<h2>Previous editions</h2>
+<ul>
+ <li><a href="https://ufal.github.io/sensemaking-2026">Sensemaking 2026</a>: automatic evaluation of answers to open questions. Overview paper: <a href="https://ceur-ws.org/Vol-4283/paper98.pdf">ceur-ws.org/Vol-4283/paper98.pdf</a></li>
+ <li><a href="https://ufal.github.io/sensemaking-2025">Sensemaking 2025</a>: LLMs as teachers, students and evaluators. Overview paper: <a href="https://ceur-ws.org/Vol-4038/paper_106.pdf">ceur-ws.org/Vol-4038/paper_106.pdf</a></li>
+</ul>
+</section>
+
+<section id="organizers">
+<h2>Organizers</h2>
+<div class="orgs">
+<div><b>Pavel Šindelář</b><br>Charles University</div><div><b>Ondřej Bojar</b><br>Charles University</div>
+<div><b>Markarit Vartampetian</b><br>Université Grenoble Alpes</div><div><b>Diandra Fabre</b><br>Université Grenoble Alpes</div>
+</div>
+</section>
+
+</main>
+<footer><div class="wrap">Sensemaking is a task of the ELOQUENT lab at CLEF. Page layout inspired by the <a href="https://lexam-benchmark.github.io/">LEXam</a> project page.</div></footer>
+</body>
+</html>
